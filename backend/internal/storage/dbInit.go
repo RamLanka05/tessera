@@ -17,12 +17,8 @@ import (
 )
 
 func InitDB() *sql.DB {
-	// DSN matches the exact credentials from docker-compose.yml
-
-	sourceFile := ""
 	if _, file, _, ok := runtime.Caller(0); ok {
-		sourceFile = file
-		repoRoot := filepath.Clean(filepath.Join(filepath.Dir(sourceFile), "..", "..", ".."))
+		repoRoot := filepath.Clean(filepath.Join(filepath.Dir(file), "..", "..", ".."))
 		envPath := filepath.Join(repoRoot, ".env")
 		if err := godotenv.Load(envPath); err != nil {
 			log.Println("No .env file found, falling back to system environment variables")
@@ -33,49 +29,54 @@ func InitDB() *sql.DB {
 		log.Println("No .env file found, falling back to system environment variables")
 	}
 
-	// Safely read strings out of memory instead of hardcoding them
-	user := os.Getenv("DB_USER")
-	password := os.Getenv("DB_PASSWORD")
-	host := os.Getenv("DB_HOST")
-	port := os.Getenv("DB_PORT")
-	dbname := os.Getenv("DB_NAME")
-
-	//  Construct the connection string dynamically
 	dsn := fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=disable",
-		user, password, host, port, dbname)
+		os.Getenv("DB_USER"), os.Getenv("DB_PASSWORD"),
+		os.Getenv("DB_HOST"), os.Getenv("DB_PORT"), os.Getenv("DB_NAME"))
 
+	db, err := OpenWithMigrations(dsn)
+	if err != nil {
+		log.Fatalf("Database setup failed: %v", err)
+	}
+	return db
+}
+
+// OpenWithMigrations connects to dsn, runs all pending migrations, and
+// returns the handle. Tests use it to give each Raft node its own database.
+func OpenWithMigrations(dsn string) (*sql.DB, error) {
 	db, err := sql.Open("postgres", dsn)
 	if err != nil {
-		log.Fatalf("Could not connect to database: %v", err)
+		return nil, fmt.Errorf("could not connect to database: %w", err)
 	}
-
 	if err := db.Ping(); err != nil {
-		log.Fatalf("Database unreachable: %v", err)
+		db.Close()
+		return nil, fmt.Errorf("database unreachable: %w", err)
 	}
+	fmt.Println("Successfully connected to PostgreSQL!")
 
-	fmt.Println("Successfully connected to PostgreSQL container via Environment Variables!")
-
-	// Run automated migrations
 	driver, err := postgres.WithInstance(db, &postgres.Config{})
 	if err != nil {
-		log.Fatalf("Could not create migration driver: %v", err)
+		db.Close()
+		return nil, fmt.Errorf("could not create migration driver: %w", err)
 	}
 
+	_, sourceFile, _, ok := runtime.Caller(0)
+	if !ok {
+		db.Close()
+		return nil, fmt.Errorf("could not locate migrations directory")
+	}
 	migrationsDir := filepath.Join(filepath.Dir(sourceFile), "migrations")
 	sourceURL := (&url.URL{Scheme: "file", Path: filepath.ToSlash(migrationsDir)}).String()
 
-	m, err := migrate.NewWithDatabaseInstance(
-		sourceURL,
-		"postgres", driver,
-	)
+	m, err := migrate.NewWithDatabaseInstance(sourceURL, "postgres", driver)
 	if err != nil {
-		log.Fatalf("Migration initialization failed: %v", err)
+		db.Close()
+		return nil, fmt.Errorf("migration initialization failed: %w", err)
 	}
-
 	if err := m.Up(); err != nil && err != migrate.ErrNoChange {
-		log.Fatalf("Failed to run migrations: %v", err)
+		db.Close()
+		return nil, fmt.Errorf("failed to run migrations: %w", err)
 	}
 
 	fmt.Println("Database schemas are up to date.")
-	return db
+	return db, nil
 }
