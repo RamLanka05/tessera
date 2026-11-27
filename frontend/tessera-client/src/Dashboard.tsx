@@ -80,7 +80,7 @@ export default function Dashboard({ token, onLogout, theme, onToggleTheme }: Das
   return (
     <main className="min-h-screen px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
-        <header className="flex flex-col gap-4 rounded-4xl border border-slate-200/70 bg-white/85 px-6 py-5 shadow-[0_24px_80px_-32px_rgba(15,23,42,0.3)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/80 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+        <header className="flex flex-col gap-4 rounded-4xl border border-slate-300/70 bg-slate-100/80 px-6 py-5 shadow-[0_24px_80px_-32px_rgba(15,23,42,0.2)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/80 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-sky-600 dark:text-sky-400">Tessera</p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">Configuration dashboard</h1>
@@ -95,7 +95,7 @@ export default function Dashboard({ token, onLogout, theme, onToggleTheme }: Das
               onClick={onToggleTheme}
               aria-label={theme === 'day' ? 'Switch to night mode' : 'Switch to day mode'}
               title={theme === 'day' ? 'Switch to night mode' : 'Switch to day mode'}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-white"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-slate-100 text-slate-700 transition hover:border-slate-400 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               {theme === 'day' ? (
                 <span aria-hidden="true" className="text-lg leading-none">
@@ -118,7 +118,7 @@ export default function Dashboard({ token, onLogout, theme, onToggleTheme }: Das
 
         <form
           onSubmit={handleLoadConfig}
-          className="rounded-4xl border border-slate-200/70 bg-white/90 p-6 shadow-[0_24px_80px_-32px_rgba(15,23,42,0.28)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/80 sm:p-8"
+          className="rounded-4xl border border-slate-300/70 bg-slate-100/85 p-6 shadow-[0_24px_80px_-32px_rgba(15,23,42,0.18)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/80 sm:p-8"
         >
           <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -142,7 +142,7 @@ export default function Dashboard({ token, onLogout, theme, onToggleTheme }: Das
                 value={configName}
                 onChange={(e) => setConfigName(e.target.value)}
                 placeholder="Enter config name, for example test_config"
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:ring-4 focus:ring-sky-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-950 dark:focus:ring-sky-400/10"
+                className="w-full rounded-2xl border border-slate-300 bg-slate-200/70 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-sky-500 focus:bg-slate-100 focus:ring-4 focus:ring-sky-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-950 dark:focus:ring-sky-400/10"
               />
             </div>
 
@@ -163,7 +163,7 @@ export default function Dashboard({ token, onLogout, theme, onToggleTheme }: Das
         </form>
 
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1.25fr)_minmax(360px,0.75fr)]">
-          <section className="rounded-4xl border border-slate-200/70 bg-white/90 p-6 shadow-[0_24px_80px_-32px_rgba(15,23,42,0.24)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/80 sm:p-8">
+          <section className="rounded-4xl border border-slate-300/70 bg-slate-100/85 p-6 shadow-[0_24px_80px_-32px_rgba(15,23,42,0.18)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/80 sm:p-8">
             <div className="mb-5 flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">Current config</h2>
@@ -178,15 +178,15 @@ export default function Dashboard({ token, onLogout, theme, onToggleTheme }: Das
             {currentConfig ? (
               <div className="space-y-4">
                 <div className="grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                  <div className="rounded-2xl border border-slate-300 bg-slate-200/70 p-4 dark:border-slate-800 dark:bg-slate-900">
                     <p className="text-xs font-semibold uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">Config</p>
                     <p className="mt-2 wrap-break-word text-sm font-semibold text-slate-900 dark:text-white">{configName || 'Unnamed'}</p>
                   </div>
-                  <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                  <div className="rounded-2xl border border-slate-300 bg-slate-200/70 p-4 dark:border-slate-800 dark:bg-slate-900">
                     <p className="text-xs font-semibold uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">Versions</p>
                     <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">{versions.length}</p>
                   </div>
-                  <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                  <div className="rounded-2xl border border-slate-300 bg-slate-200/70 p-4 dark:border-slate-800 dark:bg-slate-900">
                     <p className="text-xs font-semibold uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">State</p>
                     <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">Active</p>
                   </div>
@@ -203,13 +203,13 @@ export default function Dashboard({ token, onLogout, theme, onToggleTheme }: Das
                 </div>
               </div>
             ) : (
-              <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400">
+              <div className="rounded-3xl border border-dashed border-slate-400 bg-slate-200/70 p-8 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400">
                 Load a config to inspect the current JSON payload here.
               </div>
             )}
           </section>
 
-          <section className="rounded-4xl border border-slate-200/70 bg-white/90 p-6 shadow-[0_24px_80px_-32px_rgba(15,23,42,0.24)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/80 sm:p-8">
+          <section className="rounded-4xl border border-slate-300/70 bg-slate-100/85 p-6 shadow-[0_24px_80px_-32px_rgba(15,23,42,0.18)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/80 sm:p-8">
             <div className="mb-5">
               <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">Version history</h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Review the latest revisions and roll back when needed.</p>
@@ -228,7 +228,7 @@ export default function Dashboard({ token, onLogout, theme, onToggleTheme }: Das
                   return (
                     <article
                       key={versionId}
-                      className="rounded-3xl border border-slate-200 bg-slate-50/80 p-4 transition hover:border-sky-200 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-sky-700/60"
+                      className="rounded-3xl border border-slate-300 bg-slate-200/60 p-4 transition hover:border-sky-300 hover:bg-slate-200 dark:border-slate-800 dark:bg-slate-900/80 dark:hover:border-sky-700/60"
                     >
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div className="space-y-2">
@@ -249,7 +249,7 @@ export default function Dashboard({ token, onLogout, theme, onToggleTheme }: Das
                         {!isActive ? (
                           <button
                             onClick={() => rollback(versionId)}
-                            className="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-sky-200 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-sky-700 dark:hover:text-sky-300"
+                            className="inline-flex items-center justify-center rounded-2xl border border-slate-300 bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-sky-300 hover:bg-slate-200 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-sky-700 dark:hover:text-sky-300"
                           >
                             Roll back
                           </button>
@@ -264,7 +264,7 @@ export default function Dashboard({ token, onLogout, theme, onToggleTheme }: Das
                 })}
               </div>
             ) : (
-              <div className="rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400">
+              <div className="rounded-3xl border border-dashed border-slate-400 bg-slate-200/70 p-8 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400">
                 No version history loaded yet.
               </div>
             )}

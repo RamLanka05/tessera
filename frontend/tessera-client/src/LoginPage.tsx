@@ -38,7 +38,7 @@ export default function LoginPage({ onLogin, theme, onToggleTheme }: LoginPagePr
 
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
-      <div className="relative w-full max-w-md overflow-hidden rounded-4xl border border-slate-200/70 bg-white/90 p-8 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.35)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/85 sm:p-10">
+      <div className="relative w-full max-w-md overflow-hidden rounded-4xl border border-slate-300/70 bg-slate-100/85 p-8 shadow-[0_24px_80px_-24px_rgba(15,23,42,0.2)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/85 sm:p-10">
         <div className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-sky-500 via-cyan-400 to-indigo-500" />
         <div className="mb-8 flex items-start justify-between gap-4">
           <div>
@@ -54,7 +54,7 @@ export default function LoginPage({ onLogin, theme, onToggleTheme }: LoginPagePr
             onClick={onToggleTheme}
             aria-label={theme === 'day' ? 'Switch to night mode' : 'Switch to day mode'}
             title={theme === 'day' ? 'Switch to night mode' : 'Switch to day mode'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-slate-200/70 text-slate-700 transition hover:border-slate-400 hover:bg-slate-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             {theme === 'day' ? (
               <span aria-hidden="true" className="text-lg leading-none">
@@ -79,7 +79,7 @@ export default function LoginPage({ onLogin, theme, onToggleTheme }: LoginPagePr
               placeholder="web-app"
               value={clientId}
               onChange={(e) => setClientId(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:ring-4 focus:ring-sky-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-950 dark:focus:ring-sky-400/10"
+              className="w-full rounded-2xl border border-slate-300 bg-slate-200/70 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-sky-500 focus:bg-slate-100 focus:ring-4 focus:ring-sky-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-950 dark:focus:ring-sky-400/10"
             />
           </div>
 
@@ -93,7 +93,7 @@ export default function LoginPage({ onLogin, theme, onToggleTheme }: LoginPagePr
               placeholder="dev-secret-123"
               value={clientSecret}
               onChange={(e) => setClientSecret(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:ring-4 focus:ring-sky-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-950 dark:focus:ring-sky-400/10"
+              className="w-full rounded-2xl border border-slate-300 bg-slate-200/70 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-sky-500 focus:bg-slate-100 focus:ring-4 focus:ring-sky-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-950 dark:focus:ring-sky-400/10"
             />
           </div>
 
